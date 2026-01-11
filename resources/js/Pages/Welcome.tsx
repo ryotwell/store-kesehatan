@@ -1,23 +1,29 @@
-import { Button } from '@/Components/ui/button';
-import { PageProps } from '@/types';
-import { Head, Link } from '@inertiajs/react';
+"use client";
 
-export default function Welcome({
-    auth,
-}: PageProps) {
+// import { ProductList } from "@/components/product-list";
+// import { EcommerceFooter1 } from "@/components/ecommerce-footer1";
+import { Navbar1 } from "@/Components/navbar1";
+import { PageProps } from "@/types";
+import { Head } from "@inertiajs/react";
+// import StorefrontHero2 from "@/components/storefront-hero-2";
+
+export default function Home({ appName, appLogo }: PageProps) {
     return (
-        <div className="p-10">
-            <Head title="Hello World" />
+        <>
+            <Head title="Welcome" />
 
-            <div className="mb-10">
-                Ini Halaman Welcome
+            <div className="px-4 mx-auto max-w-7xl">
+                <Navbar1 logo={{ url: "/", src: appLogo, alt: appName, title: appName }} />
             </div>
-
-            <Button>
-                <Link href="/some">
-                    Go to Some Page
-                </Link>
-            </Button>
-        </div>
+            {/* <div className="px-4 mx-auto max-w-7xl flex min-h-screen items-center justify-center">
+                <StorefrontHero2 />
+            </div>
+            <div className="px-4 mx-auto max-w-7xl">
+                <ProductList />
+            </div>
+            <div className="px-4 mx-auto max-w-7xl">
+                <EcommerceFooter1 />
+            </div> */}
+        </>
     )
 }

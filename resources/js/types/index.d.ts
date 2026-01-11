@@ -11,4 +11,6 @@ export type PageProps<
     auth: {
         user: User;
     };
+    appName: string,
+    appLogo: string,
 };

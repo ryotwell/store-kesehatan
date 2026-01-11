@@ -27,16 +27,24 @@ class DatabaseSeeder extends Seeder
         // category seed: untuk tema produk kesehatan
         $categories = [
             [
-                'name' => 'Obat-obatan',
-                'slug' => 'obat-obatan',
+                'name' => 'Vitamins & Supplements',
+                'slug' => 'vitamins-supplements',
+                'short_description' => 'Boost your immunity and overall wellness',
             ],
             [
-                'name' => 'Alat kesehatan',
-                'slug' => 'alat-kesehatan',
+                'name' => 'Medical Devices',
+                'slug' => 'medical-devices',
+                'short_description' => 'Professional grade equipment for home use',
             ],
             [
-                'name' => 'Alat kebersihan',
-                'slug' => 'alat-kebersihan',
+                'name' => 'Personal Care',
+                'slug' => 'personal-care',
+                'short_description' => 'Hygiene and skincare products for everyone',
+            ],
+            [
+                'name' => 'First Aid',
+                'slug' => 'first-aid',
+                'short_description' => 'Essential supplies for emergencies and injuries'
             ],
         ];
 

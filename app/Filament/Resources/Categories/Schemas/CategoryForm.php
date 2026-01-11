@@ -24,18 +24,24 @@ class CategoryForm
                             return;
                         }
 
-                        if($operation === 'edit') {
+                        if ($operation === 'edit') {
                             return;
                         }
 
                         $set('slug', Str::slug($state));
                     }),
+
                 TextInput::make('slug')
                     ->maxLength(255)
                     ->readOnly()
                     ->unique(Category::class, 'slug', ignoreRecord: true)
                     ->placeholder('category-name')
                     ->hint('Di generate otomatis oleh sistem dari name'),
+
+                // short_description
+                TextInput::make('short_description')
+                    ->required()
+                    ->maxLength(255),
             ]);
     }
 }
