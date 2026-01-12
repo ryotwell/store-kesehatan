@@ -1,5 +1,3 @@
-"use client";
-
 // import { EcommerceFooter1 } from "@/components/ecommerce-footer1";
 import { Navbar1 } from "@/Components/navbar1";
 import { PageProps } from "@/types";

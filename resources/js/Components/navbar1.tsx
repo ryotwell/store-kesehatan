@@ -1,5 +1,3 @@
-"use client";
-
 import { Activity, Heart, Pill, Stethoscope, Menu, ShieldPlus } from "lucide-react";
 
 import { cn } from "@/lib/utils";
