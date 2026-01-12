@@ -89,9 +89,9 @@ const ProductList = ({ className }: ProductListProps) => {
                             Explore our latest collection
                         </p>
                     </div>
-                    <Button variant="outline">
+                    {/* <Button variant="outline">
                         View All
-                    </Button>
+                    </Button> */}
                 </div>
 
                 {/* Grid */}

@@ -45,7 +45,7 @@ class HandleInertiaRequests extends Middleware
             'highlightCategories' => collect(Category::whereIn('slug', ['vitamins-supplements', 'medical-devices', 'personal-care', 'first-aid'])->get())->keyBy('slug'),
 
             'heroProducts' => ProductResource::collection(Product::with('category')->limit(4)->get()),
-            'highlightProducts' => ProductResource::collection(Product::with('category')->limit(6)->latest()->get()),
+            'highlightProducts' => ProductResource::collection(Product::with('category')->latest()->get()),
         ];
     }
 }
