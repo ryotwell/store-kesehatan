@@ -6,6 +6,7 @@ import { PageProps } from "@/types";
 import { Head } from "@inertiajs/react";
 import StorefrontHero2 from "@/Components/StorefrontHero2";
 import { ProductList } from "@/Components/ProductList";
+import { EcommerceFooter1 } from "@/Components/EcommerceFooter1";
 
 export default function Home({ appName, appLogo, highlightCategories, heroProducts }: PageProps) {
     return (
@@ -22,9 +23,9 @@ export default function Home({ appName, appLogo, highlightCategories, heroProduc
             <div className="px-4 mx-auto max-w-7xl">
                 <ProductList />
             </div>
-            {/* <div className="px-4 mx-auto max-w-7xl">
+            <div className="px-4 mx-auto max-w-7xl">
                 <EcommerceFooter1 />
-            </div> */}
+            </div>
         </>
     )
 }
