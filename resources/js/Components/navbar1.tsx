@@ -26,6 +26,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/Components/ui/sheet";
+import { usePage } from "@inertiajs/react";
 
 interface MenuItem {
   title: string;
@@ -64,34 +65,42 @@ const Navbar1 = ({
     alt: '',
     title: '',
   },
-  menu = [
+  auth = {
+    login: { title: "Login", url: "#" },
+    signup: { title: "Register", url: "#" },
+  },
+  className,
+}: Navbar1Props) => {
+
+  const props = usePage().props
+
+  const menu = [
     { title: "Home", url: "#" },
     {
       title: "Products",
       url: "#",
       items: [
         {
-          title: "Vitamins & Supplements",
-          description: "Boost your immunity and overall wellness",
+          title: props.highlightCategories?.['vitamins-supplements']?.name,
+          description: props.highlightCategories?.['vitamins-supplements']?.short_description,
           icon: <Pill className="size-5 shrink-0" />,
           url: "#",
         },
         {
-          title: "Medical Devices",
-          description: "Professional grade equipment for home use",
+          title: props.highlightCategories?.['medical-devices']?.name,
+          description: props.highlightCategories?.['medical-devices']?.short_description,
           icon: <Activity className="size-5 shrink-0" />,
           url: "#",
         },
         {
-          title: "Personal Care",
-          description: "Hygiene and skincare products for everyone",
+          title: props.highlightCategories?.['personal-care']?.name,
+          description: props.highlightCategories?.['personal-care']?.short_description,
           icon: <Heart className="size-5 shrink-0" />,
           url: "#",
         },
         {
-          title: "First Aid",
-          description:
-            "Essential supplies for emergencies and injuries",
+          title: props.highlightCategories?.['first-aid']?.name,
+          description: props.highlightCategories?.['first-aid']?.short_description,
           icon: <ShieldPlus className="size-5 shrink-0" />,
           url: "#",
         },
@@ -135,13 +144,8 @@ const Navbar1 = ({
       title: "Contact",
       url: "#",
     },
-  ],
-  auth = {
-    login: { title: "Login", url: "#" },
-    signup: { title: "Register", url: "#" },
-  },
-  className,
-}: Navbar1Props) => {
+  ]
+
   return (
     <section className={cn("py-4", className)}>
       <div className="container">

@@ -31,14 +31,14 @@ class ProductForm
                                 if (($get('slug') ?? '') !== Str::slug($old)) {
                                     return;
                                 }
-        
-                                if($operation === 'edit') {
+
+                                if ($operation === 'edit') {
                                     return;
                                 }
-        
+
                                 $set('slug', Str::slug($state));
                             }),
-        
+
                         TextInput::make('slug')
                             ->prefix(config('app.url') . '/products/')
                             ->readOnly()
@@ -46,14 +46,14 @@ class ProductForm
                             ->placeholder('product-name')
                             ->hint('Di generate otomatis oleh sistem dari name')
                             ->unique(Product::class, 'slug', ignoreRecord: true),
-        
+
                         // stock
                         TextInput::make('stock')
                             ->required()
                             ->minValue(0)
                             ->default(0)
                             ->numeric(),
-        
+
                         TextInput::make('price')
                             ->prefix('Rp. ')
                             ->minValue(0)
@@ -63,7 +63,7 @@ class ProductForm
                                 decimalSeparator: ',',
                                 precision: 0
                             ),
-        
+
                         // category
                         Select::make('category_id')
                             ->relationship('category', 'name')
@@ -72,7 +72,9 @@ class ProductForm
                     Section::make('Image & Description')->schema([
                         // image
                         FileUpload::make('image')
+                            ->disk('public')
                             ->directory('uploads')
+                            ->visibility('public')
                             ->required()
                             ->imageEditor()
                             ->image()
@@ -85,7 +87,7 @@ class ProductForm
                         Textarea::make('description')
                             ->required()
                             ->rows(3),
-        
+
                     ]),
                 ]),
 
